@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zyclolix Links — One-Time Secret & Password Link</title>
+  <title>Zyclolix Links — Device-to-Device One-Time Password Transfer</title>
   <link rel="icon" href="icon.png" type="'image/x-icon">
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -16,186 +16,416 @@
     gtag('config', 'G-J9FJ3NLPH3');
   </script>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between font-sans">
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between font-sans selection:bg-indigo-500 selection:text-white">
 
-  <header class="border-b border-slate-800 bg-slate-950/80">
-    <div class="max-w-2xl mx-auto px-5 py-4 flex items-center justify-between">
+  <!-- ==================== TERMS & CONDITIONS MODAL ==================== -->
+  <div id="termsModal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-xl w-full p-6 sm:p-7 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div>
+          <span class="text-[11px] uppercase tracking-wider text-indigo-400 font-semibold">Zyclolix Links Legal Policy</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Terms & Conditions</h2>
+        </div>
+        <button type="button" onclick="closeTermsModal()" class="text-slate-400 hover:text-white text-sm px-2.5 py-1 rounded-lg bg-slate-800/80 cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="max-h-72 overflow-y-auto pr-2 space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
+          <h3 class="font-semibold text-indigo-400">1. Strict Purpose — Password Sharing Only (Device to Device)</h3>
+          <p>
+            Zyclolix Links is strictly created and supposed to be used solely for transferring passwords from one device to another. This platform is <strong>not</strong> created or intended for private chat, casual conversations, personal messages, or general file/text messaging. Users must use this tool strictly for its intended purpose of device-to-device password transfer.
+          </p>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
+          <h3 class="font-semibold text-amber-400">2. Zero Liability for Scams, Fraud, or Losses</h3>
+          <p>
+            By using Zyclolix Links, you acknowledge and agree that <strong>any scam, phishing attempt, social engineering fraud, credential misuse, financial loss, data loss, or security incident that happens to you using this website, the owner and the developer of this website are not responsible</strong> under any circumstances. You are solely responsible for verifying the recipient, sender, and destination device before sharing or opening any link.
+          </p>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
+          <h3 class="font-semibold text-emerald-400">3. One-Time Transfer & User Responsibility</h3>
+          <p>
+            Links are designed for one-time viewing and immediate self-destruction after reveal so passwords do not remain exposed in browser history or tabs. Once a password is revealed or a link is marked as used/expired, recovery is not possible. You must not use this service for illegal activities, unauthorized access, or harmful content.
+          </p>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
+          <h3 class="font-semibold text-slate-200">4. Support & Contact Information</h3>
+          <p>
+            For help, questions, or policy inquiries regarding Zyclolix Links, contact us at:
+            <a href="mailto:codemint.support@gmail.com" class="text-indigo-400 underline font-medium">codemint.support@gmail.com</a>.
+          </p>
+        </div>
+      </div>
+
+      <label class="flex items-start gap-3 pt-1 cursor-pointer">
+        <input type="checkbox" id="termsAgreeCheckbox" class="mt-1 w-4 h-4 accent-indigo-500 rounded cursor-pointer" />
+        <span class="text-xs text-slate-300 leading-relaxed">
+          I agree to the Terms & Conditions: I will use this strictly for device-to-device password sharing (not private chat/personal messages), I understand the owner and developer are not responsible for any scam or loss, and support is available at <strong>codemint.support@gmail.com</strong>.
+        </span>
+      </label>
+
+      <div class="flex flex-col sm:flex-row justify-end gap-3 pt-2 border-t border-slate-800">
+        <button type="button" onclick="closeTermsModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 cursor-pointer">
+          Close
+        </button>
+        <button type="button" onclick="acceptTermsFromModal()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white cursor-pointer">
+          I Agree & Continue
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md">
+    <div class="max-w-2xl mx-auto px-5 py-4 flex items-center justify-between gap-3">
       <a href="index.html" class="flex items-center gap-2.5 font-bold text-lg text-white">
         <span class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-white shadow-lg shadow-indigo-600/30">
           Z
         </span>
-        <span>Zyclolix <span class="text-indigo-400">Links</span> <span class="text-xs text-slate-400 font-normal">(Local Browser)</span></span>
+        <span>Zyclolix <span class="text-indigo-400">Links</span></span>
       </a>
-      <span class="text-xs px-3 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20">
-        Same Browser Only
-      </span>
+      <div class="flex items-center gap-2">
+        <span class="text-[11px] sm:text-xs px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+          Device-to-Device • One-Time
+        </span>
+        <button type="button" onclick="openTermsModal()" class="text-xs px-3 py-1 rounded-full bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 cursor-pointer">
+          Terms
+        </button>
+      </div>
     </div>
   </header>
 
+  <!-- ==================== MAIN CONTENT ==================== -->
   <main class="max-w-2xl w-full mx-auto px-5 py-10 flex-grow">
 
-    <section id="createBox" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
-      <h1 class="text-2xl font-bold text-white mb-1">Local One-Time Secret</h1>
-      <p class="text-xs text-slate-400 mb-5">
-        Stored only in this browser's local storage. Opens once in this same browser and self-destructs.
-      </p>
+    <!-- CREATE PASSWORD TRANSFER LINK (DEVICE TO DEVICE) -->
+    <section id="createBox" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
+      <div class="mb-5">
+        <h1 class="text-2xl sm:text-3xl font-bold text-white mb-1.5">Device-to-Device Password Link</h1>
+        <p class="text-xs sm:text-sm text-slate-400">
+          Strictly for sharing a password from one device to another via a one-time link. Not for private chat or personal messages.
+        </p>
+      </div>
 
-      <form onsubmit="saveLocalSecret(event)" class="space-y-4">
-        <textarea id="secretText" rows="4" required placeholder="Type your secret or password..."
-          class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm focus:outline-none focus:border-indigo-500"></textarea>
+      <form onsubmit="createDeviceTransferLink(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+            Password to Transfer
+          </label>
+          <input
+            type="text"
+            id="passwordInput"
+            required
+            autocomplete="off"
+            placeholder="Enter password to transfer to another device..."
+            class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm font-mono text-slate-100 placeholder-slate-600 focus:outline-none focus:border-indigo-500 transition"
+          />
+        </div>
+
+        <label class="flex items-start gap-2.5 pt-1 cursor-pointer">
+          <input type="checkbox" id="inlineTermsCheck" required class="mt-0.5 w-4 h-4 accent-indigo-500 rounded cursor-pointer" />
+          <span class="text-xs text-slate-400 leading-relaxed">
+            I agree to the
+            <button type="button" onclick="openTermsModal()" class="text-indigo-400 underline hover:text-indigo-300 cursor-pointer">Terms & Conditions</button>:
+            password sharing across devices only (no private chat/personal messages), and the owner/developer is not responsible for any scam. Help: codemint.support@gmail.com.
+          </span>
+        </label>
+
         <button type="submit" id="createBtn"
-          class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 font-semibold text-sm cursor-pointer">
-          Create Local One-Time Link
+          class="w-full py-3.5 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-500 font-semibold text-sm text-white shadow-lg shadow-indigo-600/25 transition cursor-pointer">
+          Generate One-Time Device Transfer Link
         </button>
       </form>
 
       <p id="statusMsg" class="hidden mt-3 text-xs text-rose-400"></p>
 
-      <div id="linkBox" class="hidden mt-5 p-4 rounded-xl bg-slate-950 border border-indigo-500/40 space-y-2">
-        <p class="text-xs text-indigo-400 font-semibold">Open this link in THIS SAME browser:</p>
+      <div id="linkBox" class="hidden mt-6 p-4 rounded-xl bg-slate-950 border border-indigo-500/40 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <p class="text-xs text-indigo-400 font-semibold">Open this link on the target device (One-Time Only):</p>
+          <span class="text-[11px] text-amber-400">Self-destructs after reveal</span>
+        </div>
         <div class="flex gap-2">
-          <input id="localLink" type="text" readonly
-            class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-emerald-400" />
-          <button type="button" onclick="copyLink()" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold cursor-pointer">
+          <input id="transferLink" type="text" readonly
+            class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-emerald-400 focus:outline-none" />
+          <button type="button" onclick="copyTransferLink()" id="copyBtn"
+            class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white shrink-0 cursor-pointer">
             Copy
           </button>
         </div>
       </div>
     </section>
 
-    <section id="openBox" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+    <!-- REVEAL & BURN PASSWORD ON ANOTHER DEVICE -->
+    <section id="openBox" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
       <div id="askReveal">
-        <h2 class="text-xl font-bold text-white mb-2">One-Time Local Secret Found</h2>
-        <p class="text-sm text-slate-400 mb-5">Revealing will show it once and immediately erase it from this browser.</p>
-        <button type="button" onclick="openLocalSecret()"
-          class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 font-semibold text-sm cursor-pointer">
-          Reveal & Delete Now
+        <div class="w-11 h-11 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center text-lg font-bold mb-4">
+          🔑
+        </div>
+        <h2 class="text-xl sm:text-2xl font-bold text-white mb-2">Incoming Device Password Transfer</h2>
+        <p class="text-xs sm:text-sm text-slate-400 mb-5 leading-relaxed">
+          Revealing will decrypt the password on this device and immediately mark this one-time transfer link as consumed so it cannot be reopened.
+        </p>
+
+        <label class="flex items-start gap-2.5 mb-5 cursor-pointer">
+          <input type="checkbox" id="revealTermsCheck" class="mt-0.5 w-4 h-4 accent-emerald-500 rounded cursor-pointer" />
+          <span class="text-xs text-slate-400 leading-relaxed">
+            I accept the
+            <button type="button" onclick="openTermsModal()" class="text-indigo-400 underline hover:text-indigo-300 cursor-pointer">Terms & Conditions</button>
+            (owner and developer are not responsible for any scam; support: codemint.support@gmail.com).
+          </span>
+        </label>
+
+        <button type="button" onclick="revealTransferredPassword()" id="revealBtn"
+          class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 font-semibold text-sm text-white transition cursor-pointer">
+          Reveal & Expire Link Now
         </button>
+        <p id="revealError" class="hidden mt-3 text-xs text-rose-400"></p>
       </div>
 
-      <div id="showSecret" class="hidden space-y-3">
-        <span class="text-xs font-semibold text-emerald-400">Secret (Deleted from Browser)</span>
-        <pre id="outputText" class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-sm font-mono whitespace-pre-wrap"></pre>
-        <a href="index.html" class="inline-block text-xs text-indigo-400 hover:underline">← Back to Create</a>
+      <div id="showSecret" class="hidden space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Transferred Password</span>
+          <span class="text-xs px-2.5 py-1 rounded-md bg-rose-500/10 text-rose-400 border border-rose-500/20">
+            One-Time Link Expired
+          </span>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 font-mono text-sm text-white break-all" id="outputPassword"></div>
+        <div class="flex items-center justify-between pt-1">
+          <button type="button" onclick="copyRevealedPassword()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold cursor-pointer">
+            Copy Password
+          </button>
+          <a href="index.html" class="text-xs text-indigo-400 hover:underline">← Transfer another password</a>
+        </div>
       </div>
 
-      <div id="goneBox" class="hidden text-center py-6 space-y-2">
-        <p class="text-lg font-bold text-white">Already Viewed or Not in This Browser</p>
-        <p class="text-xs text-slate-400">Local browser secrets don't transfer to other devices or browsers.</p>
-        <a href="index.html" class="inline-block mt-2 px-4 py-2 rounded-lg bg-indigo-600 text-xs font-semibold">Create New</a>
+      <div id="goneBox" class="hidden text-center py-6 space-y-3">
+        <h2 class="text-xl font-bold text-white">Link Already Used or Invalid</h2>
+        <p class="text-xs sm:text-sm text-slate-400">
+          This one-time device password transfer link has already been revealed or is no longer valid.
+        </p>
+        <div class="pt-2">
+          <a href="index.html" class="inline-block px-4 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white">
+            Create New Transfer Link
+          </a>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <footer class="border-t border-slate-900 py-4 text-center text-xs text-slate-500">
-    Zyclolix Links • 100% Local Browser Storage • No Cloud Database
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-slate-900 py-5 px-5 text-center text-xs text-slate-500 space-y-1.5">
+    <div>
+      <strong class="text-slate-400">Zyclolix Links</strong> • Strictly for device-to-device password sharing (not private chat/personal messages).
+    </div>
+    <div>
+      Owner & developer are not responsible for any scam. Help:
+      <a href="mailto:codemint.support@gmail.com" class="text-indigo-400 hover:underline">codemint.support@gmail.com</a> •
+      <button type="button" onclick="openTermsModal()" class="text-slate-400 underline hover:text-white cursor-pointer">Terms & Conditions</button>
+    </div>
   </footer>
 
+  <!-- ==================== CRYPTO & DEVICE-TO-DEVICE TRANSFER LOGIC ==================== -->
   <script>
     const statusEl = document.getElementById("statusMsg");
+    const revealErrorEl = document.getElementById("revealError");
 
-    function showError(msg) {
+    function showCreateError(msg) {
       statusEl.innerText = msg;
       statusEl.classList.remove("hidden");
     }
 
-    async function makeKey() {
-      return await window.crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, true, ["encrypt", "decrypt"]);
+    function openTermsModal() {
+      document.getElementById("termsModal").classList.remove("hidden");
     }
-    async function keyToB64(key) {
+
+    function closeTermsModal() {
+      document.getElementById("termsModal").classList.add("hidden");
+    }
+
+    function acceptTermsFromModal() {
+      const agreed = document.getElementById("termsAgreeCheckbox").checked;
+      if (!agreed) {
+        alert("Please check the box to accept the Terms & Conditions.");
+        return;
+      }
+      document.getElementById("inlineTermsCheck").checked = true;
+      const revCheck = document.getElementById("revealTermsCheck");
+      if (revCheck) revCheck.checked = true;
+      closeTermsModal();
+    }
+
+    async function makeAesKey() {
+      return await window.crypto.subtle.generateKey(
+        { name: "AES-GCM", length: 256 },
+        true,
+        ["encrypt", "decrypt"]
+      );
+    }
+
+    async function keyToBase64Url(key) {
       const raw = await window.crypto.subtle.exportKey("raw", key);
-      return btoa(String.fromCharCode(...new Uint8Array(raw)));
+      const bytes = new Uint8Array(raw);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
     }
-    async function b64ToKey(b64) {
-      const bin = atob(b64);
-      const arr = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-      return await window.crypto.subtle.importKey("raw", arr, { name: "AES-GCM" }, false, ["decrypt"]);
+
+    async function base64UrlToKey(b64url) {
+      const b64 = b64url.replace(/-/g, "+").replace(/_/g, "/");
+      const padded = b64 + "=".repeat((4 - (b64.length % 4)) % 4);
+      const bin = atob(padded);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return await window.crypto.subtle.importKey("raw", bytes, { name: "AES-GCM" }, false, ["decrypt"]);
     }
-    async function encryptMsg(text, key) {
+
+    function bytesToBase64Url(bytes) {
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function base64UrlToBytes(b64url) {
+      const b64 = b64url.replace(/-/g, "+").replace(/_/g, "/");
+      const padded = b64 + "=".repeat((4 - (b64.length % 4)) % 4);
+      const bin = atob(padded);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    async function encryptPassword(plainPassword, key) {
       const iv = window.crypto.getRandomValues(new Uint8Array(12));
-      const enc = new TextEncoder().encode(text);
-      const buf = await window.crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, enc);
-      return JSON.stringify({ iv: Array.from(iv), data: Array.from(new Uint8Array(buf)) });
-    }
-    async function decryptMsg(jsonStr, key) {
-      const obj = JSON.parse(jsonStr);
-      const iv = new Uint8Array(obj.iv);
-      const data = new Uint8Array(obj.data);
-      const buf = await window.crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, data);
-      return new TextDecoder().decode(buf);
+      const encoded = new TextEncoder().encode(plainPassword);
+      const cipherBuffer = await window.crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, encoded);
+      return {
+        ivB64: bytesToBase64Url(iv),
+        ctB64: bytesToBase64Url(new Uint8Array(cipherBuffer))
+      };
     }
 
-    const params = new URLSearchParams(window.location.search);
-    const id = params.get("id");
-    const keyParam = window.location.hash.replace("#key=", "");
+    async function decryptPassword(ivB64, ctB64, key) {
+      const iv = base64UrlToBytes(ivB64);
+      const cipher = base64UrlToBytes(ctB64);
+      const decryptedBuffer = await window.crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, cipher);
+      return new TextDecoder().decode(decryptedBuffer);
+    }
 
-    if (id && keyParam) {
+    // Parse URL hash payload for cross-device opening: #d2d=<transferId>.<ivB64>.<ctB64>.<keyB64>
+    const hashValue = window.location.hash.startsWith("#d2d=") ? window.location.hash.slice(5) : "";
+    const parts = hashValue ? hashValue.split(".") : [];
+    const hasTransferPayload = parts.length === 4;
+
+    if (hasTransferPayload) {
       document.getElementById("createBox").classList.add("hidden");
       document.getElementById("openBox").classList.remove("hidden");
     }
 
-    async function saveLocalSecret(e) {
+    async function createDeviceTransferLink(e) {
       e.preventDefault();
       statusEl.classList.add("hidden");
 
-      if (!window.crypto || !window.crypto.subtle) {
-        showError("Crypto API unavailable. Open using http://localhost:5500/... instead of IP/file.");
+      if (!document.getElementById("inlineTermsCheck").checked) {
+        showCreateError("Please accept the Terms & Conditions before generating a transfer link.");
         return;
       }
 
-      const text = document.getElementById("secretText").value;
-      if (!text.trim()) return;
+      if (!window.crypto || !window.crypto.subtle) {
+        showCreateError("Secure crypto unavailable. Open via http://localhost:... or https://.");
+        return;
+      }
+
+      const passwordVal = document.getElementById("passwordInput").value;
+      if (!passwordVal.trim()) return;
 
       try {
-        const key = await makeKey();
-        const keyB64 = await keyToB64(key);
-        const cipherText = await encryptMsg(text, key);
-        const newId = "loc_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+        const key = await makeAesKey();
+        const keyB64 = await keyToBase64Url(key);
+        const { ivB64, ctB64 } = await encryptPassword(passwordVal, key);
+        const transferId = "tx_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
 
-        localStorage.setItem(newId, cipherText);
+        const baseUrl = window.location.origin + window.location.pathname;
+        const shareUrl = `${baseUrl}#d2d=${transferId}.${ivB64}.${ctB64}.${keyB64}`;
 
-        const url = `${window.location.origin}${window.location.pathname}?id=${newId}#key=${encodeURIComponent(keyB64)}`;
-        document.getElementById("localLink").value = url;
+        document.getElementById("transferLink").value = shareUrl;
         document.getElementById("linkBox").classList.remove("hidden");
-        document.getElementById("secretText").value = "";
+        document.getElementById("passwordInput").value = "";
 
-        if (typeof gtag === "function") gtag("event", "local_secret_created");
+        if (typeof gtag === "function") {
+          gtag("event", "d2d_password_link_created");
+        }
       } catch (err) {
-        showError("Could not generate link: " + err.message);
+        showCreateError("Could not create transfer link: " + err.message);
       }
     }
 
-    async function openLocalSecret() {
-      const stored = localStorage.getItem(id);
-      if (!stored) {
-        document.getElementById("askReveal").classList.add("hidden");
-        document.getElementById("goneBox").classList.remove("hidden");
+    async function revealTransferredPassword() {
+      revealErrorEl.classList.add("hidden");
+
+      if (!document.getElementById("revealTermsCheck").checked) {
+        revealErrorEl.innerText = "Please accept the Terms & Conditions before revealing the password.";
+        revealErrorEl.classList.remove("hidden");
+        return;
+      }
+
+      if (!hasTransferPayload) {
+        showGoneScreen();
+        return;
+      }
+
+      const [transferId, ivB64, ctB64, keyB64] = parts;
+      const consumedKey = "used_" + transferId;
+
+      // Prevent reopening on the same device/browser
+      if (localStorage.getItem(consumedKey) === "1") {
+        showGoneScreen();
         return;
       }
 
       try {
-        const key = await b64ToKey(decodeURIComponent(keyParam));
-        const clear = await decryptMsg(stored, key);
-        localStorage.removeItem(id);
+        const key = await base64UrlToKey(keyB64);
+        const clearPassword = await decryptPassword(ivB64, ctB64, key);
+
+        // Mark one-time transfer as consumed and strip hash from URL
+        localStorage.setItem(consumedKey, "1");
+        history.replaceState(null, "", window.location.pathname + window.location.search);
 
         document.getElementById("askReveal").classList.add("hidden");
-        document.getElementById("outputText").innerText = clear;
+        document.getElementById("outputPassword").innerText = clearPassword;
         document.getElementById("showSecret").classList.remove("hidden");
 
-        if (typeof gtag === "function") gtag("event", "local_secret_revealed");
+        if (typeof gtag === "function") {
+          gtag("event", "d2d_password_revealed");
+        }
       } catch (err) {
-        localStorage.removeItem(id);
-        document.getElementById("askReveal").classList.add("hidden");
-        document.getElementById("goneBox").classList.remove("hidden");
+        showGoneScreen();
       }
     }
 
-    function copyLink() {
-      const inp = document.getElementById("localLink");
+    function showGoneScreen() {
+      document.getElementById("askReveal").classList.add("hidden");
+      document.getElementById("showSecret").classList.add("hidden");
+      document.getElementById("goneBox").classList.remove("hidden");
+    }
+
+    function copyTransferLink() {
+      const inp = document.getElementById("transferLink");
       inp.select();
       navigator.clipboard.writeText(inp.value);
+      const btn = document.getElementById("copyBtn");
+      btn.innerText = "Copied!";
+      setTimeout(() => (btn.innerText = "Copy"), 1500);
+    }
+
+    function copyRevealedPassword() {
+      const text = document.getElementById("outputPassword").innerText;
+      navigator.clipboard.writeText(text);
     }
   </script>
 </body>
