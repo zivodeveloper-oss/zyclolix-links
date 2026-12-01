@@ -18,45 +18,36 @@
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between font-sans selection:bg-indigo-500 selection:text-white">
 
-  <!-- ==================== TERMS & CONDITIONS MODAL ==================== -->
-  <div id="termsModal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+  <!-- ==================== MANDATORY TERMS & CONDITIONS MODAL (EVERY VISIT) ==================== -->
+  <div id="termsModal" class="fixed inset-0 bg-black/90 backdrop-blur-sm flex items-center justify-center z-50 p-4">
     <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-xl w-full p-6 sm:p-7 shadow-2xl space-y-5">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-        <div>
-          <span class="text-[11px] uppercase tracking-wider text-indigo-400 font-semibold">Zyclolix Links Legal Policy</span>
-          <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Terms & Conditions</h2>
-        </div>
-        <button type="button" onclick="closeTermsModal()" class="text-slate-400 hover:text-white text-sm px-2.5 py-1 rounded-lg bg-slate-800/80 cursor-pointer">
-          ✕
-        </button>
+      <div class="border-b border-slate-800 pb-4">
+        <span class="text-[11px] uppercase tracking-wider text-indigo-400 font-semibold">Zyclolix Links • Required Before Using</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Terms & Conditions</h2>
       </div>
 
-      <div class="max-h-72 overflow-y-auto pr-2 space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
-        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
-          <h3 class="font-semibold text-indigo-400">1. Strict Purpose — Password Sharing Only (Device to Device)</h3>
+      <div class="max-h-72 overflow-y-auto pr-2 space-y-3.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
           <p>
-            Zyclolix Links is strictly created and supposed to be used solely for transferring passwords from one device to another. This platform is <strong>not</strong> created or intended for private chat, casual conversations, personal messages, or general file/text messaging. Users must use this tool strictly for its intended purpose of device-to-device password transfer.
+            Agree to the terms and condition password sharing across device only. No private chat, personal messages, etc. It should be sent or shared through the WhatsApp.
           </p>
         </div>
 
-        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
-          <h3 class="font-semibold text-amber-400">2. Zero Liability for Scams, Fraud, or Losses</h3>
+        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
           <p>
-            By using Zyclolix Links, you acknowledge and agree that <strong>any scam, phishing attempt, social engineering fraud, credential misuse, financial loss, data loss, or security incident that happens to you using this website, the owner and the developer of this website are not responsible</strong> under any circumstances. You are solely responsible for verifying the recipient, sender, and destination device before sharing or opening any link.
+            This app is strictly meant for sharing password from one device to another and after single use the link will be destroyed forever so nobody else can access that password.
           </p>
         </div>
 
-        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
-          <h3 class="font-semibold text-emerald-400">3. One-Time Transfer & User Responsibility</h3>
+        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
           <p>
-            Links are designed for one-time viewing and immediate self-destruction after reveal so passwords do not remain exposed in browser history or tabs. Once a password is revealed or a link is marked as used/expired, recovery is not possible. You must not use this service for illegal activities, unauthorized access, or harmful content.
+            Any scam happened to you using this website, we are not responsible for that, also if anybody see your password and leak we are not responsible for that too.
           </p>
         </div>
 
-        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
-          <h3 class="font-semibold text-slate-200">4. Support & Contact Information</h3>
+        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
           <p>
-            For help, questions, or policy inquiries regarding Zyclolix Links, contact us at:
+            For help, contact:
             <a href="mailto:codemint.support@gmail.com" class="text-indigo-400 underline font-medium">codemint.support@gmail.com</a>.
           </p>
         </div>
@@ -64,17 +55,15 @@
 
       <label class="flex items-start gap-3 pt-1 cursor-pointer">
         <input type="checkbox" id="termsAgreeCheckbox" class="mt-1 w-4 h-4 accent-indigo-500 rounded cursor-pointer" />
-        <span class="text-xs text-slate-300 leading-relaxed">
-          I agree to the Terms & Conditions: I will use this strictly for device-to-device password sharing (not private chat/personal messages), I understand the owner and developer are not responsible for any scam or loss, and support is available at <strong>codemint.support@gmail.com</strong>.
+        <span class="text-xs text-slate-200 leading-relaxed">
+          Agree to the terms and condition password sharing across device only. No private chat, personal messages, etc. It should be sent or shared through the WhatsApp. This app is strictly meant for sharing password from one device to another and after single use the link will be destroyed forever so nobody else can access that password. Any scam happened to you using this website we are not responsible for that also if any body see your password and leak we are not responsible for that too.
         </span>
       </label>
 
-      <div class="flex flex-col sm:flex-row justify-end gap-3 pt-2 border-t border-slate-800">
-        <button type="button" onclick="closeTermsModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 cursor-pointer">
-          Close
-        </button>
-        <button type="button" onclick="acceptTermsFromModal()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white cursor-pointer">
-          I Agree & Continue
+      <div class="flex justify-end pt-2 border-t border-slate-800">
+        <button type="button" onclick="acceptTermsAndEnter()"
+          class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs sm:text-sm font-semibold text-white cursor-pointer">
+          Agree & Continue to Zyclolix Links
         </button>
       </div>
     </div>
@@ -108,7 +97,7 @@
       <div class="mb-5">
         <h1 class="text-2xl sm:text-3xl font-bold text-white mb-1.5">Device-to-Device Password Link</h1>
         <p class="text-xs sm:text-sm text-slate-400">
-          Strictly for sharing a password from one device to another via a one-time link. Not for private chat or personal messages.
+          Strictly meant for sharing password from one device to another (share via WhatsApp). After single use, the link is destroyed forever.
         </p>
       </div>
 
@@ -122,19 +111,10 @@
             id="passwordInput"
             required
             autocomplete="off"
-            placeholder="Enter password to transfer to another device..."
+            placeholder="Enter password to share with another device..."
             class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-sm font-mono text-slate-100 placeholder-slate-600 focus:outline-none focus:border-indigo-500 transition"
           />
         </div>
-
-        <label class="flex items-start gap-2.5 pt-1 cursor-pointer">
-          <input type="checkbox" id="inlineTermsCheck" required class="mt-0.5 w-4 h-4 accent-indigo-500 rounded cursor-pointer" />
-          <span class="text-xs text-slate-400 leading-relaxed">
-            I agree to the
-            <button type="button" onclick="openTermsModal()" class="text-indigo-400 underline hover:text-indigo-300 cursor-pointer">Terms & Conditions</button>:
-            password sharing across devices only (no private chat/personal messages), and the owner/developer is not responsible for any scam. Help: codemint.support@gmail.com.
-          </span>
-        </label>
 
         <button type="submit" id="createBtn"
           class="w-full py-3.5 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-500 font-semibold text-sm text-white shadow-lg shadow-indigo-600/25 transition cursor-pointer">
@@ -144,10 +124,10 @@
 
       <p id="statusMsg" class="hidden mt-3 text-xs text-rose-400"></p>
 
-      <div id="linkBox" class="hidden mt-6 p-4 rounded-xl bg-slate-950 border border-indigo-500/40 space-y-2.5">
+      <div id="linkBox" class="hidden mt-6 p-4 rounded-xl bg-slate-950 border border-indigo-500/40 space-y-3">
         <div class="flex items-center justify-between gap-2">
-          <p class="text-xs text-indigo-400 font-semibold">Open this link on the target device (One-Time Only):</p>
-          <span class="text-[11px] text-amber-400">Self-destructs after reveal</span>
+          <p class="text-xs text-indigo-400 font-semibold">Share via WhatsApp to target device (One-Time Only):</p>
+          <span class="text-[11px] text-amber-400">Destroyed after single use</span>
         </div>
         <div class="flex gap-2">
           <input id="transferLink" type="text" readonly
@@ -156,6 +136,12 @@
             class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white shrink-0 cursor-pointer">
             Copy
           </button>
+        </div>
+        <div class="pt-1">
+          <a id="whatsappShareBtn" href="#" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center justify-center w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white transition">
+            Share Link on WhatsApp
+          </a>
         </div>
       </div>
     </section>
@@ -168,21 +154,12 @@
         </div>
         <h2 class="text-xl sm:text-2xl font-bold text-white mb-2">Incoming Device Password Transfer</h2>
         <p class="text-xs sm:text-sm text-slate-400 mb-5 leading-relaxed">
-          Revealing will decrypt the password on this device and immediately mark this one-time transfer link as consumed so it cannot be reopened.
+          After single use, this link will be destroyed forever so nobody else can access that password.
         </p>
-
-        <label class="flex items-start gap-2.5 mb-5 cursor-pointer">
-          <input type="checkbox" id="revealTermsCheck" class="mt-0.5 w-4 h-4 accent-emerald-500 rounded cursor-pointer" />
-          <span class="text-xs text-slate-400 leading-relaxed">
-            I accept the
-            <button type="button" onclick="openTermsModal()" class="text-indigo-400 underline hover:text-indigo-300 cursor-pointer">Terms & Conditions</button>
-            (owner and developer are not responsible for any scam; support: codemint.support@gmail.com).
-          </span>
-        </label>
 
         <button type="button" onclick="revealTransferredPassword()" id="revealBtn"
           class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 font-semibold text-sm text-white transition cursor-pointer">
-          Reveal & Expire Link Now
+          Reveal & Destroy Link Forever
         </button>
         <p id="revealError" class="hidden mt-3 text-xs text-rose-400"></p>
       </div>
@@ -191,7 +168,7 @@
         <div class="flex items-center justify-between gap-2">
           <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Transferred Password</span>
           <span class="text-xs px-2.5 py-1 rounded-md bg-rose-500/10 text-rose-400 border border-rose-500/20">
-            One-Time Link Expired
+            Destroyed Forever
           </span>
         </div>
         <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 font-mono text-sm text-white break-all" id="outputPassword"></div>
@@ -204,9 +181,9 @@
       </div>
 
       <div id="goneBox" class="hidden text-center py-6 space-y-3">
-        <h2 class="text-xl font-bold text-white">Link Already Used or Invalid</h2>
+        <h2 class="text-xl font-bold text-white">Link Destroyed Forever</h2>
         <p class="text-xs sm:text-sm text-slate-400">
-          This one-time device password transfer link has already been revealed or is no longer valid.
+          This link has already been used once and destroyed forever so nobody else can access that password.
         </p>
         <div class="pt-2">
           <a href="index.html" class="inline-block px-4 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white">
@@ -221,10 +198,10 @@
   <!-- ==================== FOOTER ==================== -->
   <footer class="border-t border-slate-900 py-5 px-5 text-center text-xs text-slate-500 space-y-1.5">
     <div>
-      <strong class="text-slate-400">Zyclolix Links</strong> • Strictly for device-to-device password sharing (not private chat/personal messages).
+      <strong class="text-slate-400">Zyclolix Links</strong> • Password sharing across device only (share via WhatsApp). No private chat or personal messages.
     </div>
     <div>
-      Owner & developer are not responsible for any scam. Help:
+      Not responsible for any scam or password leak. Help:
       <a href="mailto:codemint.support@gmail.com" class="text-indigo-400 hover:underline">codemint.support@gmail.com</a> •
       <button type="button" onclick="openTermsModal()" class="text-slate-400 underline hover:text-white cursor-pointer">Terms & Conditions</button>
     </div>
@@ -235,29 +212,24 @@
     const statusEl = document.getElementById("statusMsg");
     const revealErrorEl = document.getElementById("revealError");
 
-    function showCreateError(msg) {
-      statusEl.innerText = msg;
-      statusEl.classList.remove("hidden");
-    }
-
+    // Modal is shown on every website load until user checks & accepts
     function openTermsModal() {
+      document.getElementById("termsAgreeCheckbox").checked = false;
       document.getElementById("termsModal").classList.remove("hidden");
     }
 
-    function closeTermsModal() {
+    function acceptTermsAndEnter() {
+      const agreed = document.getElementById("termsAgreeCheckbox").checked;
+      if (!agreed) {
+        alert("Please check the Terms & Conditions box to continue.");
+        return;
+      }
       document.getElementById("termsModal").classList.add("hidden");
     }
 
-    function acceptTermsFromModal() {
-      const agreed = document.getElementById("termsAgreeCheckbox").checked;
-      if (!agreed) {
-        alert("Please check the box to accept the Terms & Conditions.");
-        return;
-      }
-      document.getElementById("inlineTermsCheck").checked = true;
-      const revCheck = document.getElementById("revealTermsCheck");
-      if (revCheck) revCheck.checked = true;
-      closeTermsModal();
+    function showCreateError(msg) {
+      statusEl.innerText = msg;
+      statusEl.classList.remove("hidden");
     }
 
     async function makeAesKey() {
@@ -317,7 +289,6 @@
       return new TextDecoder().decode(decryptedBuffer);
     }
 
-    // Parse URL hash payload for cross-device opening: #d2d=<transferId>.<ivB64>.<ctB64>.<keyB64>
     const hashValue = window.location.hash.startsWith("#d2d=") ? window.location.hash.slice(5) : "";
     const parts = hashValue ? hashValue.split(".") : [];
     const hasTransferPayload = parts.length === 4;
@@ -330,11 +301,6 @@
     async function createDeviceTransferLink(e) {
       e.preventDefault();
       statusEl.classList.add("hidden");
-
-      if (!document.getElementById("inlineTermsCheck").checked) {
-        showCreateError("Please accept the Terms & Conditions before generating a transfer link.");
-        return;
-      }
 
       if (!window.crypto || !window.crypto.subtle) {
         showCreateError("Secure crypto unavailable. Open via http://localhost:... or https://.");
@@ -354,6 +320,8 @@
         const shareUrl = `${baseUrl}#d2d=${transferId}.${ivB64}.${ctB64}.${keyB64}`;
 
         document.getElementById("transferLink").value = shareUrl;
+        document.getElementById("whatsappShareBtn").href =
+          "https://wa.me/?text=" + encodeURIComponent("One-time device password link: " + shareUrl);
         document.getElementById("linkBox").classList.remove("hidden");
         document.getElementById("passwordInput").value = "";
 
@@ -368,12 +336,6 @@
     async function revealTransferredPassword() {
       revealErrorEl.classList.add("hidden");
 
-      if (!document.getElementById("revealTermsCheck").checked) {
-        revealErrorEl.innerText = "Please accept the Terms & Conditions before revealing the password.";
-        revealErrorEl.classList.remove("hidden");
-        return;
-      }
-
       if (!hasTransferPayload) {
         showGoneScreen();
         return;
@@ -382,7 +344,6 @@
       const [transferId, ivB64, ctB64, keyB64] = parts;
       const consumedKey = "used_" + transferId;
 
-      // Prevent reopening on the same device/browser
       if (localStorage.getItem(consumedKey) === "1") {
         showGoneScreen();
         return;
@@ -392,7 +353,6 @@
         const key = await base64UrlToKey(keyB64);
         const clearPassword = await decryptPassword(ivB64, ctB64, key);
 
-        // Mark one-time transfer as consumed and strip hash from URL
         localStorage.setItem(consumedKey, "1");
         history.replaceState(null, "", window.location.pathname + window.location.search);
 
