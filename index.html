@@ -20,50 +20,33 @@
 
   <!-- ==================== MANDATORY TERMS & CONDITIONS MODAL (EVERY VISIT) ==================== -->
   <div id="termsModal" class="fixed inset-0 bg-black/90 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-xl w-full p-6 sm:p-7 shadow-2xl space-y-5">
-      <div class="border-b border-slate-800 pb-4">
-        <span class="text-[11px] uppercase tracking-wider text-indigo-400 font-semibold">Zyclolix Links • Required Before Using</span>
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl space-y-5">
+      <div class="border-b border-slate-800 pb-3.5">
+        <span class="text-[11px] uppercase tracking-wider text-indigo-400 font-semibold">Zyclolix Links</span>
         <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">Terms & Conditions</h2>
       </div>
 
-      <div class="max-h-72 overflow-y-auto pr-2 space-y-3.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
-        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
-          <p>
-            Agree to the terms and condition password sharing across device only. No private chat, personal messages, etc. It should be sent or shared through the WhatsApp.
-          </p>
-        </div>
-
-        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
-          <p>
-            This app is strictly meant for sharing password from one device to another and after single use the link will be destroyed forever so nobody else can access that password.
-          </p>
-        </div>
-
-        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
-          <p>
-            Any scam happened to you using this website, we are not responsible for that, also if anybody see your password and leak we are not responsible for that too.
-          </p>
-        </div>
-
-        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800">
-          <p>
-            For help, contact:
-            <a href="mailto:codemint.support@gmail.com" class="text-indigo-400 underline font-medium">codemint.support@gmail.com</a>.
-          </p>
-        </div>
+      <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs sm:text-sm text-slate-300 leading-relaxed space-y-3">
+        <p>
+          Zyclolix Links is strictly for sharing a password from one device to another—not for private chat or personal messages—and should be shared via WhatsApp. After a single use, the link is destroyed forever so no one else can access the password.
+        </p>
+        <p>
+          We are not responsible for any scam that happens to you using this website, nor are we responsible if someone sees or leaks your password. For help, contact
+          <a href="mailto:codemint.support@gmail.com" class="text-indigo-400 underline font-medium">codemint.support@gmail.com</a>.
+        </p>
       </div>
 
-      <label class="flex items-start gap-3 pt-1 cursor-pointer">
-        <input type="checkbox" id="termsAgreeCheckbox" class="mt-1 w-4 h-4 accent-indigo-500 rounded cursor-pointer" />
-        <span class="text-xs text-slate-200 leading-relaxed">
-          Agree to the terms and condition password sharing across device only. No private chat, personal messages, etc. It should be sent or shared through the WhatsApp. This app is strictly meant for sharing password from one device to another and after single use the link will be destroyed forever so nobody else can access that password. Any scam happened to you using this website we are not responsible for that also if any body see your password and leak we are not responsible for that too.
+      <label class="flex items-start gap-3 cursor-pointer">
+        <input type="checkbox" id="termsAgreeCheckbox" class="mt-0.5 w-4 h-4 accent-indigo-500 rounded cursor-pointer" />
+        <span class="text-xs sm:text-sm text-slate-200 leading-snug">
+          I agree to the Terms & Conditions.
         </span>
       </label>
 
       <div class="flex justify-end pt-2 border-t border-slate-800">
         <button type="button" onclick="acceptTermsAndEnter()"
           class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs sm:text-sm font-semibold text-white cursor-pointer">
-          Agree & Continue to Zyclolix Links
+          Agree & Continue
         </button>
       </div>
     </div>
@@ -198,10 +181,10 @@
   <!-- ==================== FOOTER ==================== -->
   <footer class="border-t border-slate-900 py-5 px-5 text-center text-xs text-slate-500 space-y-1.5">
     <div>
-      <strong class="text-slate-400">Zyclolix Links</strong> • Password sharing across device only (share via WhatsApp). No private chat or personal messages.
+      <strong class="text-slate-400">Zyclolix Links</strong> • Password sharing across devices via WhatsApp only (not for private chat or personal messages).
     </div>
     <div>
-      Not responsible for any scam or password leak. Help:
+      Single-use links are destroyed forever after opening. Not responsible for scams or password leaks. Help:
       <a href="mailto:codemint.support@gmail.com" class="text-indigo-400 hover:underline">codemint.support@gmail.com</a> •
       <button type="button" onclick="openTermsModal()" class="text-slate-400 underline hover:text-white cursor-pointer">Terms & Conditions</button>
     </div>
@@ -212,7 +195,6 @@
     const statusEl = document.getElementById("statusMsg");
     const revealErrorEl = document.getElementById("revealError");
 
-    // Modal is shown on every website load until user checks & accepts
     function openTermsModal() {
       document.getElementById("termsAgreeCheckbox").checked = false;
       document.getElementById("termsModal").classList.remove("hidden");
